@@ -55,8 +55,25 @@ function displayProducts(product) {
     });
 }
 
-    fetchProducts();
+fetchProducts();
 
-    function removeFromCart(btnElement) {
-        btnElement.parentElement.remove();
+function removeFromCart(btnElement) {
+    btnElement.parentElement.remove();
+};
+
+// category filter
+const categorySelect = document.getElementById("category");
+if (categorySelect) {
+    categorySelect.addEventListener("change", () => {
+        const selectedCategory = categorySelect.value;
+        if (selectedCategory === "all") {
+                displayProducts(products);
+            } else if (selectedCategory === "electronics") {
+                const filteredProducts = products.filter(product => product.category === "electronics");
+                displayProducts(filteredProducts);
+            } else if (selectedCategory === "jewelery") {
+                const filteredProducts = products.filter(product => product.category === "jewelery");
+                displayProducts(filteredProducts);
+            }
+    });
 };
