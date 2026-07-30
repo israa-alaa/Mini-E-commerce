@@ -74,6 +74,27 @@ if (categorySelect) {
             } else if (selectedCategory === "jewelery") {
                 const filteredProducts = products.filter(product => product.category === "jewelery");
                 displayProducts(filteredProducts);
+            } else if (selectedCategory === "women's clothing") {
+                const filteredProducts = products.filter(product => product.category === "women's clothing");
+                displayProducts(filteredProducts);
+            } else if (selectedCategory === "men's clothing") {
+                const filteredProducts = products.filter(product => product.category === "men's clothing");
+                displayProducts(filteredProducts);
             }
     });
 };
+
+// search filter min and max price
+const minPriceInput = document.getElementById("minPrice").value;
+const maxPriceInput = document.getElementById("maxPrice").value;
+const applyFilters = document.getElementById("applyFilters");
+applyFilters.addEventListener('click', () => {
+    if (maxPriceInput < minPriceInput){
+        swal(
+            //alert 
+        )
+    } else {
+        
+    }
+
+})
