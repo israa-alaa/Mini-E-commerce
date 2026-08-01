@@ -120,3 +120,5 @@ applyFilters.addEventListener('click', () => {
   }
 });
 
+// search bar
+
