@@ -29,7 +29,7 @@ function displayProducts(product) {
       <h3>${pro.title}</h3>
       <div class="price">$${pro.price}</div>
       <div class="card-actions">
-        <button class="btn btn-details">Details</button>
+        <button class="btn btn-details" data-id="${product.id}">Details</button>
         <button class="btn btn-add" data-index="${index}">Add to Cart</button>
       </div>
     </div>`;
@@ -158,3 +158,24 @@ function updateCartCount() {
   totalQty.textContent = quantity;
   totalPrice.textContent = total.toFixed(2);
 }
+
+// sort
+
+sortPrice.addEventListener('change', () => {
+  const sortPriceValue = document.getElementById('sortPrice').value;
+  // let selectedValue = sortPrice.value;
+  let copyProducts = [...products];
+  
+  if (sortPriceValue === 'asc') {
+    copyProducts.sort((a, b) => a.price - b.price);
+    displayProducts(copyProducts);
+  } else if (sortPriceValue === 'desc') {
+    copyProducts.sort((a, b) => b.price - a.price);
+    displayProducts(copyProducts);
+  } else {
+    displayProducts(products);
+  }
+});
+
+
+
