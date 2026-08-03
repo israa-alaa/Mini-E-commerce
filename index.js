@@ -36,34 +36,41 @@ function displayProducts(product) {
     })
     .join('');
 
-  // add event listener to the grid to handle button clicks
+  // add and remove buttons
+  function addRemoveCartBtns() {
+    let addButtons = document.querySelectorAll('.btn-add');
+    let cartEmpty = document.getElementById('cartEmpty');
+    const createRemoveButton = document.createElement('button');
 
-  // add button
-  let addButtons = document.querySelectorAll('.btn-add');
-  let cartEmpty = document.getElementById('cartEmpty');
-  const createRemoveButton = document.createElement('button');
-
-  addButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      let index = btn.getAttribute('data-index');
-      let selectedProduct = product[index];
-      cartEmpty.style.display = 'none';
-      cartEmpty.insertAdjacentHTML(
-        'afterend',
-        `
-                <div class="cart-item">
-                <p>${selectedProduct.title} - $${selectedProduct.price}</p>
-                    <button class="btn btn-remove" onclick="removeFromCart(this)">Remove</button>
-                    </div>`,
-      );
+    // add event listener to the grid to handle button clicks
+    addButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        let index = btn.getAttribute('data-index');
+        let selectedProduct = product[index];
+        cartEmpty.style.display = 'none';
+        cartEmpty.insertAdjacentHTML(
+          'afterend',
+          `
+                  <div class="cart-item">
+                  <p>${selectedProduct.title} - $${selectedProduct.price}</p>
+                      <button class="btn btn-remove" onclick="removeFromCart(this, ${cart.length - 1})">Remove</button>
+                      </div>`,
+        );
+        cart.push(selectedProduct);
+        updateCartCount();
+      });
     });
-  });
+  }
+  addRemoveCartBtns();
 }
 
 fetchProducts();
 
-function removeFromCart(btnElement) {
+// remove from cart
+function removeFromCart(btnElement, index) {
   btnElement.parentElement.remove();
+  cart.splice(index, 1);
+  updateCartCount();
 }
 
 // category filter
@@ -121,4 +128,33 @@ applyFilters.addEventListener('click', () => {
 });
 
 // search bar
+let search = document.getElementById('search');
 
+search.addEventListener('input', () => {
+  let searchInput = search.value.trim().toLowerCase();
+  const filterSearch = products.filter((pro) => {
+    return pro.title.toLowerCase().includes(searchInput);
+  });
+
+  if (filterSearch.length > 0) {
+    displayProducts(filterSearch);
+  } else {
+    grid.innerHTML = '<p class="no-products">Not available</p>';
+  }
+});
+
+// cart count
+
+const cart = [];
+function updateCartCount() {
+  let totalPrice = document.getElementById('totalPrice');
+  let totalQty = document.getElementById('totalQty');
+  let quantity = cart.length;
+  let total = 0;
+  cart.forEach((item) => {
+    total += item.price;
+  });
+
+  totalQty.textContent = quantity;
+  totalPrice.textContent = total.toFixed(2);
+}
